@@ -4,6 +4,7 @@ local Path = api.Path
 local joinPath = Path.joinPath
 local remove = table.remove
 local OOP = require("rmp.oop")
+local FolderWatcherState = require("folder-watcher-rmp.state")
 
 local SLICE_DELAY_MS = 1
 
@@ -33,8 +34,8 @@ do
         self.map_folder = {}
 
         -- watch tuning
-        self.interval   = 2   -- seconds between full scans (tune 1-5)
-        self.budget     = 32  -- directories processed per frame slice
+        self.interval   = FolderWatcherState.watch_interval_secs
+        self.budget     = FolderWatcherState.budget
         self._next_scan = 0
         self._scanning  = false
         self._pending_change = nil

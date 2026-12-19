@@ -4,10 +4,11 @@
 --- 2. if it detect changes added audio file or removed audio file it will alert in Simple UI with notification
 --- 3. check current loaded playlist and ask for update (add new song to current playlist or remove it)
 
+require("folder-watcher-rmp.setup")
+
 local logerror = raymp.logerror
 local format = string.format
 
-require("folder-watcher-rmp.setup")
 local Utils = require("folder-watcher-rmp.utils")
 
 local filter_audio_files = Utils.filter_audio_files

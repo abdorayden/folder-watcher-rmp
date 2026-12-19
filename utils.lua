@@ -1,13 +1,11 @@
 
+local FolderWatcherState = require("folder-watcher-rmp.state")
+
 --- @class Changes
 --- @field added string[]
 --- @field removed string[]
 
-local VALID_EXTENSIONS = {
-    "mp3",
-    "ogg",
-    "flac",
-}
+local VALID_EXTENSIONS = FolderWatcherState.filter_extensions
 
 local valid_extension_set = {}
 for _, ext in ipairs(VALID_EXTENSIONS) do
