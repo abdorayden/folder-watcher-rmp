@@ -5,6 +5,8 @@
 --- 3. check current loaded playlist and ask for update (add new song to current playlist or remove it)
 
 require("folder-watcher-rmp.setup")
+local api = raymp.api
+local KeyMap = api.KeyMap
 
 local logerror = raymp.logerror
 local format = string.format
@@ -24,9 +26,33 @@ if not watcher:ok() then
 end
 
 return function()
-	raymp:write(FolderWatcherState.folder_path)
+
 	local changes = watcher:watch()
+
 	if changes then
-		changes = filter_audio_files(changes)
+        changes = filter_audio_files(changes)
+        raymp:notify(format("Folder changes detected (added: %d, removed: %d)", #changes.added , #changes.removed),{
+            status = "message",
+            duration = 3
+        })
+        table.insert(FolderWatcherState.history_of_changes, changes)
 	end
+
+    raymp:onKeyboard(function (key)
+        if key == KeyMap:get(FolderWatcherState.toggle_key) then
+            FolderWatcherState.toggle_ui = not  FolderWatcherState.toggle_ui    
+        end
+    end)
+
+    if FolderWatcherState.toggle_ui then
+        local w,h = raymp:getSize()
+        local opts = require("folder-watcher-rmp.ui.win_opt")
+        raymp:onFocuse(function (key)
+            if key == KeyMap:get(FolderWatcherState.toggle_key) or key == api.KEY_ESCAPE then
+                FolderWatcherState.toggle_ui = not  FolderWatcherState.toggle_ui    
+            end
+        end)
+
+        raymp:openWin(opts(w,h))
+    end
 end

@@ -27,3 +27,8 @@ end
 if raymp.folder_watcher_rmp.budget == nil then
 	raymp.folder_watcher_rmp.budget = 32
 end
+
+-- key for UI
+if raymp.folder_watcher_rmp.toggle_key == nil then
+	raymp.folder_watcher_rmp.toggle_key = "<A-c>"
+end
