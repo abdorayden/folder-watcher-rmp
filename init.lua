@@ -8,6 +8,9 @@ local logerror = raymp.logerror
 local format = string.format
 
 require("folder-watcher-rmp.setup")
+local Utils = require("folder-watcher-rmp.utils")
+
+local filter_audio_files = Utils.filter_audio_files
 
 local FolderWatcherState = require("folder-watcher-rmp.state")
 local FolderWatcher = require("folder-watcher-rmp.watcher")
@@ -21,7 +24,8 @@ end
 
 return function()
 	raymp:write(FolderWatcherState.folder_path)
-    if watcher:watch() then
-        print("changes")
-    end
+	local changes = watcher:watch()
+	if changes then
+		changes = filter_audio_files(changes)
+	end
 end
