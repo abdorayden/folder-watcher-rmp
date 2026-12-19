@@ -17,6 +17,7 @@ local filter_audio_files = Utils.filter_audio_files
 
 local FolderWatcherState = require("folder-watcher-rmp.state")
 local FolderWatcher = require("folder-watcher-rmp.watcher")
+local UIState = require("folder-watcher-rmp.ui.ui_state")
 
 local watcher = FolderWatcher(FolderWatcherState.folder_path)
 
@@ -46,13 +47,12 @@ return function()
 
     if FolderWatcherState.toggle_ui then
         local w,h = raymp:getSize()
-        local opts = require("folder-watcher-rmp.ui.win_opt")
         raymp:onFocuse(function (key)
             if key == KeyMap:get(FolderWatcherState.toggle_key) or key == api.KEY_ESCAPE then
                 FolderWatcherState.toggle_ui = not  FolderWatcherState.toggle_ui    
             end
         end)
 
-        raymp:openWin(opts(w,h))
+        require("folder-watcher-rmp.ui")(w,h, UIState,FolderWatcherState)
     end
 end
