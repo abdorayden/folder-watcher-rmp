@@ -62,3 +62,11 @@ end
 if raymp.folder_watcher_rmp.cursor_down == nil then
 	raymp.folder_watcher_rmp.cursor_down = "j"
 end
+
+if raymp.folder_watcher_rmp.save_history == nil then
+	raymp.folder_watcher_rmp.save_history = "s"
+end
+
+if raymp.folder_watcher_rmp.load_history == nil then
+	raymp.folder_watcher_rmp.load_history = "l"
+end

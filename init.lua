@@ -118,6 +118,10 @@ return function()
                     end
 
                     FolderWatcherState.sound_object:addTrack(file)
+                    raymp:notify(format("%s added succefully", file), {
+                        status = "message",
+                        duration = 3
+                    })
                 end
             end
 
