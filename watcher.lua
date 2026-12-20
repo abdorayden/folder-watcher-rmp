@@ -149,7 +149,7 @@ do
         self.map_folder = snapshot
 
         if #added > 0 or #removed > 0 then
-            return { added = added, removed = removed }
+            return { added = added, removed = removed , timestamp = os.date("%c")}
         end
         return nil
     end
