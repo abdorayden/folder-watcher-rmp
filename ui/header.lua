@@ -1,9 +1,12 @@
 local api = raymp.api
 local colorFromHex = api.colorFromHex
+local Draw = api.Draw
 local FG = api.FG
 local BG = api.BG
 local TextStyle = api.TextStyle
 local format = string.format
+local Bar_b_to_u_87_5_per = api.Bar_b_to_u_87_5_per
+local rep = string.rep
 
 return function (win_opts, ui_state, folder_watcher_state)
     local theme = raymp:getTheme()
@@ -16,4 +19,9 @@ return function (win_opts, ui_state, folder_watcher_state)
         theme and colorFromHex(theme.TitleBackGround, BG) or nil,
         TextStyle.Bold
     )
+    raymp:moveCursor(
+        win_opts.x + 1,
+        win_opts.y + 2
+    )
+    raymp:write(rep(Bar_b_to_u_87_5_per, math.floor(win_opts.width - 2)))
 end

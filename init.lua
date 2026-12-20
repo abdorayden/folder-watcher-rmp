@@ -7,11 +7,14 @@
 require("folder-watcher-rmp.setup")
 local api = raymp.api
 local KeyMap = api.KeyMap
+local max = math.max
+local min = math.min
 
 local logerror = raymp.logerror
 local format = string.format
 
 local Utils = require("folder-watcher-rmp.utils")
+local opts = require("folder-watcher-rmp.ui.win_opt")
 
 local filter_audio_files = Utils.filter_audio_files
 
@@ -41,18 +44,31 @@ return function()
 
     raymp:onKeyboard(function (key)
         if key == KeyMap:get(FolderWatcherState.toggle_key) then
-            FolderWatcherState.toggle_ui = not  FolderWatcherState.toggle_ui    
+            FolderWatcherState.toggle_ui = not  FolderWatcherState.toggle_ui
         end
     end)
 
     if FolderWatcherState.toggle_ui then
         local w,h = raymp:getSize()
+        local options = opts(w,h)
         raymp:onFocuse(function (key)
             if key == KeyMap:get(FolderWatcherState.toggle_key) or key == api.KEY_ESCAPE then
-                FolderWatcherState.toggle_ui = not  FolderWatcherState.toggle_ui    
+                FolderWatcherState.toggle_ui = not  FolderWatcherState.toggle_ui
             end
+
+            if key == KeyMap:get(UIState.keys.cursor_up) then
+                UIState.list_cursor = max ( 1, UIState.list_cursor - 1)
+            end
+
+            if key == KeyMap:get(UIState.keys.cursor_down) then
+                UIState.list_cursor = min ( 
+                    min(options.height - 3, #FolderWatcherState.history_of_changes + 1
+                    ),
+                    UIState.list_cursor + 1)
+            end
+
         end)
 
-        require("folder-watcher-rmp.ui")(w,h, UIState,FolderWatcherState)
+        require("folder-watcher-rmp.ui")(w,h,options, UIState,FolderWatcherState)
     end
 end
