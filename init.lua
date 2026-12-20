@@ -5,23 +5,20 @@
 --- 3. check current loaded playlist and ask for update (add new song to current playlist or remove it)
 
 require("folder-watcher-rmp.setup")
+local Utils = require("folder-watcher-rmp.utils")
+local opts = require("folder-watcher-rmp.ui.win_opt")
+local FolderWatcherState = require("folder-watcher-rmp.state")
+local FolderWatcher = require("folder-watcher-rmp.watcher")
+local UIState = require("folder-watcher-rmp.ui.ui_state")
+
 local api = raymp.api
 local KeyMap = api.KeyMap
 local max = math.max
 local min = math.min
 local floor = math.floor
-
 local logerror = raymp.logerror
 local format = string.format
-
-local Utils = require("folder-watcher-rmp.utils")
-local opts = require("folder-watcher-rmp.ui.win_opt")
-
 local filter_audio_files = Utils.filter_audio_files
-
-local FolderWatcherState = require("folder-watcher-rmp.state")
-local FolderWatcher = require("folder-watcher-rmp.watcher")
-local UIState = require("folder-watcher-rmp.ui.ui_state")
 
 local watcher = FolderWatcher(FolderWatcherState.folder_path)
 

@@ -32,3 +32,33 @@ end
 if raymp.folder_watcher_rmp.toggle_key == nil then
 	raymp.folder_watcher_rmp.toggle_key = "<A-c>"
 end
+
+-- key in UI
+if raymp.folder_watcher_rmp.next_page == nil then
+	raymp.folder_watcher_rmp.next_page = "n"
+end
+
+-- key in UI
+if raymp.folder_watcher_rmp.prev_page == nil then
+	raymp.folder_watcher_rmp.prev_page = "p"
+end
+
+-- key in UI
+if raymp.folder_watcher_rmp.add_to_playlist == nil then
+	raymp.folder_watcher_rmp.add_to_playlist = "a"
+end
+
+-- key in UI
+if raymp.folder_watcher_rmp.remove_from_changes == nil then
+	raymp.folder_watcher_rmp.remove_from_changes = "d"
+end
+
+-- key in UI
+if raymp.folder_watcher_rmp.cursor_up == nil then
+	raymp.folder_watcher_rmp.cursor_up = "k"
+end
+
+-- key in UI
+if raymp.folder_watcher_rmp.cursor_down == nil then
+	raymp.folder_watcher_rmp.cursor_down = "j"
+end

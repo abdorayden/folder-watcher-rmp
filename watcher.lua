@@ -1,9 +1,9 @@
+local OOP = require("rmp.oop")
 local api = raymp.api
 local Promise = raymp.Promise
 local Path = api.Path
 local joinPath = Path.joinPath
 local remove = table.remove
-local OOP = require("rmp.oop")
 local FolderWatcherState = require("folder-watcher-rmp.state")
 
 local SLICE_DELAY_MS = 1
