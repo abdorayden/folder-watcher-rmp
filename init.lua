@@ -9,6 +9,7 @@ local api = raymp.api
 local KeyMap = api.KeyMap
 local max = math.max
 local min = math.min
+local floor = math.floor
 
 local logerror = raymp.logerror
 local format = string.format
@@ -27,6 +28,14 @@ local watcher = FolderWatcher(FolderWatcherState.folder_path)
 if not watcher:ok() then
 	logerror(format("folder-watcher-rmp plugin %s : %s", FolderWatcherState.folder_path, watcher:getError()))
 	return
+end
+
+local function current_item_count()
+	local change = FolderWatcherState.history_of_changes[UIState.page_number]
+	if not change then
+		return 0
+	end
+	return #change.added + #change.removed
 end
 
 return function()
@@ -51,28 +60,43 @@ return function()
     if FolderWatcherState.toggle_ui then
         local w,h = raymp:getSize()
         local options = opts(w,h)
+        local visible_rows = max(1, floor(options.height) - 5)
+
+        local function cursor_limit()
+            return max(1, min(visible_rows, current_item_count()))
+        end
+
+        local total = #FolderWatcherState.history_of_changes
+        UIState.page_number = max(1, min(UIState.page_number, max(1, total)))
+        UIState.list_cursor = max(1, min(UIState.list_cursor, cursor_limit()))
+
         raymp:onFocuse(function (key)
             if key == KeyMap:get(FolderWatcherState.toggle_key) or key == api.KEY_ESCAPE then
                 FolderWatcherState.toggle_ui = not  FolderWatcherState.toggle_ui
             end
 
             if key == KeyMap:get(UIState.keys.cursor_up) then
-                UIState.list_cursor = max ( 1, UIState.list_cursor - 1)
+                UIState.list_cursor = max(1, UIState.list_cursor - 1)
             end
 
             if key == KeyMap:get(UIState.keys.cursor_down) then
-                UIState.list_cursor = min ( 
-                    min(options.height - 3, #FolderWatcherState.history_of_changes + 1
-                    ),
-                    UIState.list_cursor + 1)
+                UIState.list_cursor = min(cursor_limit(), UIState.list_cursor + 1)
             end
 
             if key == KeyMap:get(UIState.keys.next_page) then
-                UIState.page_number = min(UIState.page_number + 1 , #FolderWatcherState.history_of_changes)
+                local next_page = max(1, min(UIState.page_number + 1, total))
+                if next_page ~= UIState.page_number then
+                    UIState.page_number = next_page
+                    UIState.list_cursor = 1
+                end
             end
 
             if key == KeyMap:get(UIState.keys.prev_page) then
-                UIState.page_number = max(UIState.page_number - 1 , 1)
+                local prev_page = max(UIState.page_number - 1, 1)
+                if prev_page ~= UIState.page_number then
+                    UIState.page_number = prev_page
+                    UIState.list_cursor = 1
+                end
             end
 
         end)
