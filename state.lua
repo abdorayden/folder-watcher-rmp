@@ -5,5 +5,6 @@ return {
     budget = raymp.folder_watcher_rmp.budget,
     toggle_key = raymp.folder_watcher_rmp.toggle_key,
     toggle_ui = false,
-    history_of_changes = {}
+    history_of_changes = {},
+    sound_object = nil
 }

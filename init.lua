@@ -19,6 +19,7 @@ local floor = math.floor
 local logerror = raymp.logerror
 local format = string.format
 local filter_audio_files = Utils.filter_audio_files
+local KEY_ENTER = api.KEY_ENTER
 
 local watcher = FolderWatcher(FolderWatcherState.folder_path)
 
@@ -34,6 +35,10 @@ local function current_item_count()
 	end
 	return #change.added + #change.removed
 end
+
+raymp:onSound(function (sound)
+    FolderWatcherState.sound_object = sound
+end)
 
 return function()
 
@@ -93,6 +98,26 @@ return function()
                 if prev_page ~= UIState.page_number then
                     UIState.page_number = prev_page
                     UIState.list_cursor = 1
+                end
+            end
+
+            if key == KEY_ENTER then
+                local changed_page = FolderWatcherState.history_of_changes[UIState.page_number]
+
+                -- support added type only
+                if UIState.list_cursor < #changed_page.added then
+                    local file = changed_page.added[UIState.list_cursor]
+                    local playlist = FolderWatcherState.sound_object:getPlaylist()
+                    for _, track in ipairs(playlist) do
+                        if file == track then
+                            raymp:notify(format("%s is already exists", file), {
+                                status = "warning",
+                                duration = 3
+                            })
+                        end
+                    end
+
+                    FolderWatcherState.sound_object:addTrack(file)
                 end
             end
 
