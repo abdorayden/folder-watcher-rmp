@@ -67,6 +67,14 @@ return function()
                     UIState.list_cursor + 1)
             end
 
+            if key == KeyMap:get(UIState.keys.next_page) then
+                UIState.page_number = min(UIState.page_number + 1 , #FolderWatcherState.history_of_changes)
+            end
+
+            if key == KeyMap:get(UIState.keys.prev_page) then
+                UIState.page_number = max(UIState.page_number - 1 , 1)
+            end
+
         end)
 
         require("folder-watcher-rmp.ui")(w,h,options, UIState,FolderWatcherState)
