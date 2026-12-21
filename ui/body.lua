@@ -1,5 +1,4 @@
 local api = raymp.api
-local Options = api.Options
 local TextStyle = api.TextStyle
 local colorFromHex = api.colorFromHex
 local BG = api.BG

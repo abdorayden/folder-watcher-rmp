@@ -127,6 +127,6 @@ return function()
 
         end)
 
-        require("folder-watcher-rmp.ui")(w,h,options,UIState,FolderWatcherState)
+        require("folder-watcher-rmp.ui")(options,UIState,FolderWatcherState)
     end
 end
