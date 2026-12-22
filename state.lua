@@ -1,3 +1,5 @@
+--- @alias HistoryChanges  Changes[]
+
 return {
     folder_path = raymp.folder_watcher_rmp.audio_folder,
     filter_extensions = raymp.folder_watcher_rmp.filter_extensions,
@@ -5,6 +7,7 @@ return {
     budget = raymp.folder_watcher_rmp.budget,
     toggle_key = raymp.folder_watcher_rmp.toggle_key,
     toggle_ui = false,
+    --- @type HistoryChanges
     history_of_changes = {},
     sound_object = nil
 }

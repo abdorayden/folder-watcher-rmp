@@ -19,7 +19,11 @@ local floor = math.floor
 local logerror = raymp.logerror
 local format = string.format
 local filter_audio_files = Utils.filter_audio_files
+local history_lua_code_generation = Utils.history_lua_code_generation
 local KEY_ENTER = api.KEY_ENTER
+local Path = api.Path
+local joinPath = Path.joinPath
+local open = io.open
 
 local watcher = FolderWatcher(FolderWatcherState.folder_path)
 
@@ -99,6 +103,41 @@ return function()
                     UIState.page_number = prev_page
                     UIState.list_cursor = 1
                 end
+            end
+
+            if key == KeyMap:get(UIState.keys.save_history) then
+                local gen = history_lua_code_generation(FolderWatcherState.history_of_changes)
+                local saving_path = joinPath(Path:getHomePath(), ".rmp", "plugins", "folder-watcher-rmp", "_history.lua")
+                local file, err = open(saving_path, "a")
+                if not (err == nil) then
+                    logerror("folder-watcher-rmp: could not open history file : " .. err)
+                    return
+                end
+                file, err = file:write(gen)
+                if not (err == nil) then
+                    logerror("folder-watcher-rmp: could not write history file : " .. err)
+                    return
+                end
+                raymp:notify("history saved it succefully", {
+                    status = "message",
+                    duration = 3
+                })
+            end
+
+            if key == KeyMap:get(UIState.keys.load_history) then
+                local ok, history_save = pcall(require, "folder-watcher-rmp._history")
+                if not ok then
+                    logerror("folder-watcher-rmp: could not load history file : " .. history_save)
+                    return
+                end
+                for _, v in ipairs(history_save) do
+                    table.insert(FolderWatcherState.history_of_changes, v)
+                end
+
+                raymp:notify("history loaded it succefully", {
+                    status = "message",
+                    duration = 3
+                })
             end
 
             if key == KEY_ENTER then

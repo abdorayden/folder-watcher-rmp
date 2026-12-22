@@ -6,6 +6,11 @@ local joinPath = Path.joinPath
 local remove = table.remove
 local FolderWatcherState = require("folder-watcher-rmp.state")
 
+--- @class Changes
+--- @field added string[]
+--- @field removed string[]
+--- @field timestamp string
+
 local SLICE_DELAY_MS = 1
 
 --- @alias Path table
@@ -123,7 +128,7 @@ do
     ---comment
     ---compare a fresh snapshot with the previous one
     ---@param snapshot table
-    ---@return table|nil change  { added = {...}, removed = {...} }
+    ---@return Changes? change  { added = {...}, removed = {...} }
     function FolderWatcher:_diff(snapshot)
         local old = self.map_folder
         local added, removed = {}, {}
@@ -164,7 +169,7 @@ do
 
     ---comment
     ---call once per frame. Cheap on most frames: only a clock check.
-    ---@return table|nil change  { added = {...}, removed = {...} } when changes are found
+    ---@return Changes? change  { added = {...}, removed = {...} } when changes are found
 	function FolderWatcher.watch(self)
         -- Deliver a change produced by a scan that finished this frame.
         if self._pending_change ~= nil then

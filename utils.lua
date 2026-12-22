@@ -1,10 +1,6 @@
 
 local FolderWatcherState = require("folder-watcher-rmp.state")
 
---- @class Changes
---- @field added string[]
---- @field removed string[]
-
 local VALID_EXTENSIONS = FolderWatcherState.filter_extensions
 
 local valid_extension_set = {}
@@ -49,5 +45,37 @@ return {
         changes.added = filter_paths(changes.added or {})
         changes.removed = filter_paths(changes.removed or {})
         return changes
+    end,
+
+    ---@param history HistoryChanges
+    ---@return string
+    history_lua_code_generation = function (history)
+        local forRet = "return {\n"
+        for _, change in ipairs(history) do
+            forRet = forRet .. "{"
+            if change.added then
+                forRet = forRet .. "    added = {\n"
+                for _, path in ipairs(change.added) do
+                    forRet = forRet .. "        \"" .. path .. "\",\n"
+                end
+                forRet = forRet .. "},"
+            end
+
+            if change.removed then
+                forRet = forRet .. "    removed = {\n"
+                for _, path in ipairs(change.removed) do
+                    forRet = forRet .. "        \"" .. path .. "\",\n"
+                end
+                forRet = forRet .. "},"
+            end
+
+            if change.timestamp then
+                forRet = forRet .. "    timestamp = \"" .. change.timestamp .. "\"\n"
+            end
+            forRet = forRet .. "},"
+        end
+        forRet = forRet .. "}"
+
+        return forRet
     end
 }
