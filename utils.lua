@@ -50,7 +50,7 @@ return {
     ---@param history HistoryChanges
     ---@return string
     history_lua_code_generation = function (history)
-        local forRet = "return {\n"
+        local forRet = "\n"
         for _, change in ipairs(history) do
             forRet = forRet .. "{"
             if change.added then
@@ -74,7 +74,7 @@ return {
             end
             forRet = forRet .. "},"
         end
-        forRet = forRet .. "}"
+        -- forRet = forRet .. "}"
 
         return forRet
     end
