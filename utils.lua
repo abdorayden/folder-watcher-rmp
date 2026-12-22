@@ -74,8 +74,6 @@ return {
             end
             forRet = forRet .. "},"
         end
-        -- forRet = forRet .. "}"
-
         return forRet
     end
 }

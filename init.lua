@@ -62,7 +62,6 @@ return function()
 		FolderWatcherState.toggle_ui = not FolderWatcherState.toggle_ui
 	end)
 
-    -- TODO: fix duplicccates after loading
     -- TODO: scrolling UI
 	if FolderWatcherState.toggle_ui then
 		local w, h = raymp:getSize()
@@ -145,8 +144,19 @@ return function()
 				return
 			end
 
+            local cache_moment = {}
+            for _, v in ipairs(FolderWatcherState.history_of_changes) do
+                if cache_moment[v.timestamp] == nil then
+                    cache_moment[v.timestamp] = true
+                end
+            end
+
+            -- check duplicate
 			for _, v in ipairs(history_save()) do
-				table.insert(FolderWatcherState.history_of_changes, v)
+                if not cache_moment[v.timestamp] then
+                    table.insert(FolderWatcherState.history_of_changes, v)
+                    cache_moment[v.timestamp] = true
+                end
 			end
 
 			raymp:notify("history loaded it succefully", {
