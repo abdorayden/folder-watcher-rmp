@@ -50,7 +50,6 @@ return function()
 		FolderWatcherState.toggle_ui = not FolderWatcherState.toggle_ui
 	end)
 
-    -- TODO: make sure that history file has no duplicates
 	if FolderWatcherState.toggle_ui then
 		local w, h = raymp:getSize()
 		local options = opts(w, h)
@@ -91,8 +90,10 @@ return function()
             -- check duplicate
 			for _, v in ipairs(history_save()) do
                 if not cache_moment[v.timestamp] then
-                    table.insert(FolderWatcherState.history_of_changes, v)
-                    cache_moment[v.timestamp] = true
+                    if #v.added > 0 or #v.removed > 0 then
+                        table.insert(FolderWatcherState.history_of_changes, v)
+                        cache_moment[v.timestamp] = true
+                    end
                 end
 			end
 
@@ -142,8 +143,10 @@ return function()
             -- check duplicate
 			for _, v in ipairs(history_save()) do
                 if not cache_moment[v.timestamp] then
-                    table.insert(FolderWatcherState.history_of_changes, v)
-                    cache_moment[v.timestamp] = true
+                    if #v.added > 0 or #v.removed > 0 then
+                        table.insert(FolderWatcherState.history_of_changes, v)
+                        cache_moment[v.timestamp] = true
+                    end
                 end
 			end
 
