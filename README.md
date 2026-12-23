@@ -36,5 +36,7 @@ raymp.folder_watcher_rmp = {
     cursor_down = "j",
     save_history = "s",
     load_history = "l",
+    to_start = "g",
+    to_end = "G",
 }
 ```
