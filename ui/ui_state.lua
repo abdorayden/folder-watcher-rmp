@@ -12,5 +12,4 @@ return {
         to_end = raymp.folder_watcher_rmp.to_end,
     },
     page_number = 1,
-    list_cursor = 1
 }

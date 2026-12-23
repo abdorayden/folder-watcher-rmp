@@ -13,14 +13,10 @@ local UIState = require("folder-watcher-rmp.ui.ui_state")
 local ui = require("folder-watcher-rmp.ui")
 
 local api = raymp.api
-local max = math.max
-local min = math.min
-local floor = math.floor
 local logerror = raymp.logerror
 local format = string.format
 local filter_audio_files = Utils.filter_audio_files
 local history_lua_code_generation = Utils.history_lua_code_generation
-local KEY_ENTER = api.KEY_ENTER
 local KEY_ESCAPE = api.KEY_ESCAPE
 local Path = api.Path
 local joinPath = Path.joinPath
@@ -32,14 +28,6 @@ local watcher = FolderWatcher(FolderWatcherState.folder_path)
 if not watcher:ok() then
 	logerror(format("folder-watcher-rmp plugin %s : %s", FolderWatcherState.folder_path, watcher:getError()))
 	return
-end
-
-local function current_item_count()
-	local change = FolderWatcherState.history_of_changes[UIState.page_number]
-	if not change then
-		return 0
-	end
-	return #change.added + #change.removed
 end
 
 raymp:onSound(function(sound)
@@ -66,15 +54,6 @@ return function()
 	if FolderWatcherState.toggle_ui then
 		local w, h = raymp:getSize()
 		local options = opts(w, h)
-		local visible_rows = max(1, floor(options.height) - 5)
-
-		local function cursor_limit()
-			return max(1, min(visible_rows, current_item_count()))
-		end
-
-		local total = #FolderWatcherState.history_of_changes
-		UIState.page_number = max(1, min(UIState.page_number, max(1, total)))
-		UIState.list_cursor = max(1, min(UIState.list_cursor, cursor_limit()))
 
 		raymp:map_focuse_key(FolderWatcherState.toggle_key, function()
 			FolderWatcherState.toggle_ui = not FolderWatcherState.toggle_ui
@@ -82,22 +61,6 @@ return function()
 
 		raymp:map_focuse_key(KEY_ESCAPE, function()
 			FolderWatcherState.toggle_ui = not FolderWatcherState.toggle_ui
-		end)
-
-		raymp:map_focuse_key(UIState.keys.next_page, function()
-			local next_page = max(1, min(UIState.page_number + 1, total))
-			if next_page ~= UIState.page_number then
-				UIState.page_number = next_page
-				UIState.list_cursor = 1
-			end
-		end)
-
-		raymp:map_focuse_key(UIState.keys.prev_page, function()
-			local prev_page = max(UIState.page_number - 1, 1)
-			if prev_page ~= UIState.page_number then
-				UIState.page_number = prev_page
-				UIState.list_cursor = 1
-			end
 		end)
 
 		raymp:map_focuse_key(UIState.keys.save_history, function()
@@ -157,29 +120,6 @@ return function()
 			})
 		end)
 
-		raymp:map_focuse_key(KEY_ENTER, function()
-			local changed_page = FolderWatcherState.history_of_changes[UIState.page_number]
-
-			-- support added type only
-			if UIState.list_cursor < #changed_page.added then
-				local file = changed_page.added[UIState.list_cursor]
-				local playlist = FolderWatcherState.sound_object:getPlaylist()
-				for _, track in ipairs(playlist) do
-					if file == track then
-						raymp:notify(format("%s is already exists", file), {
-							status = "warning",
-							duration = 3,
-						})
-					end
-				end
-
-				FolderWatcherState.sound_object:addTrack(file)
-				raymp:notify(format("%s added succefully", file), {
-					status = "message",
-					duration = 3,
-				})
-			end
-		end)
 		ui(options, UIState, FolderWatcherState)
 	end
 end

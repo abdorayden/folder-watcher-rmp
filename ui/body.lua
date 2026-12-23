@@ -9,6 +9,10 @@ local Utils = require("folder-watcher-rmp.utils")
 local concat_2_tables = Utils.concat_2_tables
 local options = nil
 local scroller = nil
+local max = math.max
+local min = math.min
+local KEY_ENTER = api.KEY_ENTER
+local format = string.format
 
 return function(win_opts, ui_state, folder_watcher_state)
 	local index = ui_state.page_number
@@ -24,6 +28,15 @@ return function(win_opts, ui_state, folder_watcher_state)
 		return
 	end
 
+    local function current_item_count()
+        local change = folder_watcher_state.history_of_changes[ui_state.page_number]
+        if not change then
+            return 0
+        end
+        return #change.added + #change.removed
+    end
+
+
 	local chaged_page = folder_watcher_state.history_of_changes[index]
 	local concated = concat_2_tables(chaged_page.added, chaged_page.removed)
     if options == nil then
@@ -32,10 +45,10 @@ return function(win_opts, ui_state, folder_watcher_state)
         options:setOptions(concated)
     end
     if scroller == nil then
-        scroller = Scroller(win_opts.height - 5, options)
+        scroller = Scroller(floor(win_opts.height) - 5, options)
     else
         scroller:setOptionsObj(options)
-        scroller:setHeight(win_opts.height - 5)
+        scroller:setHeight(floor(win_opts.height) - 5)
     end
 
     raymp:map_focuse_key(ui_state.keys.cursor_up, function()
@@ -44,7 +57,7 @@ return function(win_opts, ui_state, folder_watcher_state)
 
     raymp:map_focuse_key(ui_state.keys.cursor_down, function()
         scroller:nextLine()
-	end)
+    end)
 
     raymp:map_focuse_key(ui_state.keys.to_start, function()
         scroller:toStart()
@@ -54,7 +67,43 @@ return function(win_opts, ui_state, folder_watcher_state)
         scroller:toEnd()
 	end)
 
+    local total = #folder_watcher_state.history_of_changes
+    ui_state.page_number = max(1, min(ui_state.page_number, max(1, total)))
+
+    raymp:map_focuse_key(ui_state.keys.next_page, function()
+        local next_page = max(1, min(ui_state.page_number + 1, total))
+        if next_page ~= ui_state.page_number then
+            ui_state.page_number = next_page
+        end
+    end)
+
+    raymp:map_focuse_key(ui_state.keys.prev_page, function()
+        local prev_page = max(ui_state.page_number - 1, 1)
+        if prev_page ~= ui_state.page_number then
+            ui_state.page_number = prev_page
+        end
+    end)
+
     local visible_items, _, focus_index = scroller:getVisible()
+
+    raymp:map_focuse_key(KEY_ENTER, function()
+        local file = visible_items[focus_index].text
+        local playlist = folder_watcher_state.sound_object:getPlaylist()
+        for _, track in ipairs(playlist) do
+            if file == track then
+                raymp:notify(format("%s is already exists", file), {
+                    status = "warning",
+                    duration = 3,
+                })
+            end
+        end
+
+        folder_watcher_state.sound_object:addTrack(file)
+        raymp:notify(format("%s added succefully", file), {
+            status = "message",
+            duration = 3,
+        })
+    end)
 
 	for i, v in ipairs(visible_items) do
         local label = i <= #chaged_page.added and "added " or "removed "
