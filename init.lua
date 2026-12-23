@@ -10,9 +10,9 @@ local opts = require("folder-watcher-rmp.ui.win_opt")
 local FolderWatcherState = require("folder-watcher-rmp.state")
 local FolderWatcher = require("folder-watcher-rmp.watcher")
 local UIState = require("folder-watcher-rmp.ui.ui_state")
+local ui = require("folder-watcher-rmp.ui")
 
 local api = raymp.api
-local KeyMap = api.KeyMap
 local max = math.max
 local min = math.min
 local floor = math.floor
@@ -62,7 +62,7 @@ return function()
 		FolderWatcherState.toggle_ui = not FolderWatcherState.toggle_ui
 	end)
 
-    -- TODO: scrolling UI
+    -- TODO: make sure that history file has no duplicates
 	if FolderWatcherState.toggle_ui then
 		local w, h = raymp:getSize()
 		local options = opts(w, h)
@@ -82,14 +82,6 @@ return function()
 
 		raymp:map_focuse_key(KEY_ESCAPE, function()
 			FolderWatcherState.toggle_ui = not FolderWatcherState.toggle_ui
-		end)
-
-		raymp:map_focuse_key(UIState.keys.cursor_up, function()
-			UIState.list_cursor = max(1, UIState.list_cursor - 1)
-		end)
-
-		raymp:map_focuse_key(UIState.keys.cursor_down, function()
-			UIState.list_cursor = min(cursor_limit(), UIState.list_cursor + 1)
 		end)
 
 		raymp:map_focuse_key(UIState.keys.next_page, function()
@@ -188,6 +180,6 @@ return function()
 				})
 			end
 		end)
-		require("folder-watcher-rmp.ui")(options, UIState, FolderWatcherState)
+		ui(options, UIState, FolderWatcherState)
 	end
 end

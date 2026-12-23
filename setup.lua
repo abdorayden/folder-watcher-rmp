@@ -70,3 +70,11 @@ end
 if raymp.folder_watcher_rmp.load_history == nil then
 	raymp.folder_watcher_rmp.load_history = "l"
 end
+
+if raymp.folder_watcher_rmp.to_start == nil then
+	raymp.folder_watcher_rmp.to_start = "g"
+end
+
+if raymp.folder_watcher_rmp.to_end == nil then
+	raymp.folder_watcher_rmp.to_end = "G"
+end

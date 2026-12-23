@@ -8,6 +8,8 @@ return {
         cursor_down = raymp.folder_watcher_rmp.cursor_down,
         save_history = raymp.folder_watcher_rmp.save_history,
         load_history = raymp.folder_watcher_rmp.load_history,
+        to_start = raymp.folder_watcher_rmp.to_start,
+        to_end = raymp.folder_watcher_rmp.to_end,
     },
     page_number = 1,
     list_cursor = 1

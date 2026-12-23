@@ -1,6 +1,8 @@
 
 local FolderWatcherState = require("folder-watcher-rmp.state")
 
+local insert = table.insert
+
 local VALID_EXTENSIONS = FolderWatcherState.filter_extensions
 
 local valid_extension_set = {}
@@ -75,5 +77,16 @@ return {
             forRet = forRet .. "},"
         end
         return forRet
+    end,
+    concat_2_tables = function (table1, table2)
+        local returned_table = {}
+        for _, i in ipairs(table1) do
+            insert(returned_table, i)
+        end
+        for _, i in ipairs(table2) do
+            insert(returned_table, i)
+        end
+
+        return returned_table
     end
 }
