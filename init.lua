@@ -64,8 +64,41 @@ return function()
 		end)
 
 		raymp:map_focuse_key(UIState.keys.save_history, function()
+			local file, err = open(HISTORY_SAVING_PATH, "r")
+			if not (err == nil) then
+				logerror("folder-watcher-rmp: could not open history file : " .. err)
+				return
+			end
+
+			local chunk = file and file:read("*a")
+			if chunk == nil then
+				chunk = ""
+			end
+			local history_save, err = load("return {" .. tostring(chunk == nil and "" or chunk) .. "}")
+			if not (err == nil) then
+				logerror("folder-watcher-rmp: open history: " .. err)
+				print(err)
+				return
+			end
+
+            local cache_moment = {}
+            for _, v in ipairs(FolderWatcherState.history_of_changes) do
+                if cache_moment[v.timestamp] == nil then
+                    cache_moment[v.timestamp] = true
+                end
+            end
+
+            -- check duplicate
+			for _, v in ipairs(history_save()) do
+                if not cache_moment[v.timestamp] then
+                    table.insert(FolderWatcherState.history_of_changes, v)
+                    cache_moment[v.timestamp] = true
+                end
+			end
+
+
 			local gen = history_lua_code_generation(FolderWatcherState.history_of_changes)
-			local file, err = open(HISTORY_SAVING_PATH, "a")
+			local file, err = open(HISTORY_SAVING_PATH, "w")
 			if not (err == nil) then
 				logerror("folder-watcher-rmp: could not open history file : " .. err)
 				return
