@@ -13,6 +13,8 @@ local max = math.max
 local min = math.min
 local KEY_ENTER = api.KEY_ENTER
 local format = string.format
+local open = io.open
+local logerror = raymp.logerror
 
 return function(win_opts, ui_state, folder_watcher_state)
 	local index = ui_state.page_number
@@ -88,6 +90,12 @@ return function(win_opts, ui_state, folder_watcher_state)
 
     raymp:map_focuse_key(KEY_ENTER, function()
         local file = visible_items[focus_index].text
+        local _, err = open(file)
+        if not (err == nil) then
+            logerror(format("%s", err))
+            return
+        end
+
         local playlist = folder_watcher_state.sound_object:getPlaylist()
         for _, track in ipairs(playlist) do
             if file == track then
@@ -95,6 +103,7 @@ return function(win_opts, ui_state, folder_watcher_state)
                     status = "warning",
                     duration = 3,
                 })
+                return
             end
         end
 
