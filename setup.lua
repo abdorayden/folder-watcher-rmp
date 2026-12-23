@@ -78,3 +78,7 @@ end
 if raymp.folder_watcher_rmp.to_end == nil then
 	raymp.folder_watcher_rmp.to_end = "G"
 end
+
+if raymp.folder_watcher_rmp.open_ui_when_change_detected == nil then
+    raymp.folder_watcher_rmp.open_ui_when_change_detected = false
+end

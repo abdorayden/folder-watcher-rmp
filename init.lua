@@ -44,6 +44,10 @@ return function()
 			duration = 3,
 		})
 		table.insert(FolderWatcherState.history_of_changes, changes)
+
+        if raymp.folder_watcher_rmp.open_ui_when_change_detected and not FolderWatcherState.toggle_ui then
+            raymp:feedKey(FolderWatcherState.toggle_key)
+        end
 	end
 
 	raymp:map_key(FolderWatcherState.toggle_key, function()

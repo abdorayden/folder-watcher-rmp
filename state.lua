@@ -9,5 +9,6 @@ return {
     toggle_ui = false,
     --- @type HistoryChanges
     history_of_changes = {},
-    sound_object = nil
+    sound_object = nil,
+    open_ui_when_change_detected = raymp.folder_watcher_rmp.open_ui_when_change_detected,
 }
