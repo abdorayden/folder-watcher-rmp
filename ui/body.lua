@@ -30,15 +30,6 @@ return function(win_opts, ui_state, folder_watcher_state)
 		return
 	end
 
-    local function current_item_count()
-        local change = folder_watcher_state.history_of_changes[ui_state.page_number]
-        if not change then
-            return 0
-        end
-        return #change.added + #change.removed
-    end
-
-
 	local chaged_page = folder_watcher_state.history_of_changes[index]
 	local concated = concat_2_tables(chaged_page.added, chaged_page.removed)
     if options == nil then
