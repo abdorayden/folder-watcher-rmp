@@ -1,3 +1,4 @@
+local Utils = require("folder-watcher-rmp.utils")
 local api = raymp.api
 local TextStyle = api.TextStyle
 local colorFromHex = api.colorFromHex
@@ -5,7 +6,6 @@ local BG = api.BG
 local floor = math.floor
 local Options = api.Options
 local Scroller = api.Scroller
-local Utils = require("folder-watcher-rmp.utils")
 local concat_2_tables = Utils.concat_2_tables
 local options = nil
 local scroller = nil
@@ -108,19 +108,21 @@ return function(win_opts, ui_state, folder_watcher_state)
 	for i, v in ipairs(visible_items) do
         local label = i <= #chaged_page.added and "added " or "removed "
 		if i == focus_index then
-			raymp:writeText(
+			raymp:writeTextClipped(
 				win_opts.x + 2,
 				win_opts.y + 3 + i,
 				label .. v.text,
+                floor(win_opts.width - 5),
 				colorFromHex(theme.Highlight),
 				colorFromHex(theme.BackGround, BG),
 				TextStyle.Bold
 			)
 		else
-			raymp:writeText(
+			raymp:writeTextClipped(
 				win_opts.x + 2,
 				win_opts.y + 3 + i,
 				label .. v.text,
+                floor(win_opts.width - 5),
 				colorFromHex(theme.TitleText),
 				colorFromHex(theme.BackGround, BG)
 			)
