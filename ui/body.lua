@@ -11,7 +11,6 @@ local options = nil
 local scroller = nil
 local max = math.max
 local min = math.min
-local KEY_ENTER = api.KEY_ENTER
 local format = string.format
 local open = io.open
 local logerror = raymp.logerror
@@ -79,7 +78,7 @@ return function(win_opts, ui_state, folder_watcher_state)
 
     local visible_items, _, focus_index = scroller:getVisible()
 
-    raymp:map_focuse_key(KEY_ENTER, function()
+    raymp:map_focuse_key("<Enter>", function()
         local file = visible_items[focus_index].text
         local _, err = open(file)
         if not (err == nil) then
