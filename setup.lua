@@ -82,3 +82,7 @@ end
 if raymp.folder_watcher_rmp.open_ui_when_change_detected == nil then
     raymp.folder_watcher_rmp.open_ui_when_change_detected = false
 end
+
+if raymp.folder_watcher_rmp.audo_save == nil then
+    raymp.folder_watcher_rmp.audo_save = false
+end

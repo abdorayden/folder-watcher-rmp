@@ -11,4 +11,5 @@ return {
     history_of_changes = {},
     sound_object = nil,
     open_ui_when_change_detected = raymp.folder_watcher_rmp.open_ui_when_change_detected,
+    auto_save = raymp.folder_watcher_rmp.auto_save,
 }

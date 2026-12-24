@@ -66,6 +66,11 @@ return function()
 			FolderWatcherState.toggle_ui = not FolderWatcherState.toggle_ui
 		end)
 
+        if FolderWatcherState.auto_save and FolderWatcherState.it_has_to_be_saved then
+            raymp:feedKey(UIState.keys.save_history)
+            FolderWatcherState.it_has_to_be_saved = false
+        end
+
 		raymp:map_focuse_key(UIState.keys.save_history, function()
 			local file, err = open(HISTORY_SAVING_PATH, "r")
 			if not (err == nil) then
