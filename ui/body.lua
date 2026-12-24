@@ -80,7 +80,7 @@ return function(win_opts, ui_state, folder_watcher_state)
 	local visible_items, _, focus_index = scroller:getVisible()
 
 	raymp:map_focuse_key(ui_state.keys.remove_from_changes, function()
-		if #visible_items > 0 then
+		if #visible_items > 1 then
 			local file = visible_items[focus_index].text
 			for j, c in ipairs(chaged_page.added) do
 				if c == file then
@@ -103,6 +103,9 @@ return function(win_opts, ui_state, folder_watcher_state)
                     return
                 end
             end
+        else
+            remove(folder_watcher_state.history_of_changes,  index)
+            ui_state.page_number = max(ui_state.page_number - 1, 1)
         end
     end)
 
